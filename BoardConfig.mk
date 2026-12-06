@@ -176,3 +176,6 @@ TW_USE_FSCRYPT_POLICY           := 2
 # Logcat
 TWRP_INCLUDE_LOGCAT := true
 TARGET_USES_LOGD    := true
+
+# Recovery modules and ramdisk files
+TARGET_RECOVERY_DEVICE_DIRS += $(DEVICE_PATH)

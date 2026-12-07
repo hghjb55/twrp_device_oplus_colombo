@@ -25,17 +25,7 @@
 # ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #
 
-on early-init
-    insmod /lib/modules/5.4-gki/oplus_project.ko
-    insmod /lib/modules/5.4-gki/androidboot.ko
-    insmod /lib/modules/5.4-gki/oplus_bsp_fw_update.ko
-    insmod /lib/modules/5.4-gki/oplus_notify.ko
-    insmod /lib/modules/5.4-gki/boot_mode.ko 
-   insmod /lib/modules/5.4-gki/oplus_bsp_tp_notify.ko
-    insmod /lib/modules/5.4-gki/oplus_bsp_tp_custom.ko
-    insmod /lib/modules/5.4-gki/oplus_bsp_tp_comon.ko
-    insmod /lib/modules/5.4-gki/oplus_bsp_tp_ilitek_common.ko
-    insmod /lib/modules/5.4-gki/oplus_bsp_tp_ilitek7807s.ko
+
 
 on post-fs
     wait /config/usb_gadget/g1 5

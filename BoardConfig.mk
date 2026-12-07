@@ -141,7 +141,7 @@ RECOVERY_SDCARD_ON_DATA := true
 #TW_EXCLUDE_DEFAULT_USB_INIT := true
 
 TW_INCLUDE_MTP             := true
-TW_CUSTOM_CLOCK_POS        := 560
+TW_CUSTOM_CLOCK_POS        := 570
 TW_CUSTOM_CPU_TEMP_PATH    := "/sys/class/thermal/thermal_zone34/temp"
 TW_USE_LEGACY_BATTERY_SERVICES := true
 TW_CUSTOM_BATTERY_PATH := /sys/class/power_supply/battery
@@ -178,4 +178,4 @@ TWRP_INCLUDE_LOGCAT := true
 TARGET_USES_LOGD    := true
 
 # Recovery modules and ramdisk files
-TARGET_RECOVERY_DEVICE_DIRS += $(DEVICE_PATH)
+#TARGET_RECOVERY_DEVICE_DIRS += $(DEVICE_PATH)

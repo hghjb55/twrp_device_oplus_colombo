@@ -60,3 +60,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     qcom_decrypt \
     qcom_decrypt_fbe
+
+# Recovery ramdisk additions (rc + crypto blobs + firmware)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/recovery/root/init.recovery.qcom.rc:root/init.recovery.qcom.rc \
+    $(LOCAL_PATH)/recovery/root/ueventd.qcom.rc:root/ueventd.qcom.rc \
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/recovery/root/system,root/system) \
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/recovery/root/vendor,root/vendor)

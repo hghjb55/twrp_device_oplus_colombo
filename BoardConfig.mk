@@ -178,3 +178,9 @@ TARGET_USES_LOGD    := true
 
 # Recovery modules and ramdisk files
 #TARGET_RECOVERY_DEVICE_DIRS += $(DEVICE_PATH)
+
+#Screen
+TW_BRIGHTNESS_PATH := /sys/class/backlight/panel0-backlight/brightness
+TW_MAX_BRIGHTNESS := 4095
+TW_DEFAULT_BRIGHTNESS := 1024
+TW_NO_SCREEN_BLANK := true

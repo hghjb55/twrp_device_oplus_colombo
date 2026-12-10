@@ -174,13 +174,9 @@ TW_INCLUDE_FBE_METADATA_DECRYPT := true
 BOARD_USES_METADATA_PARTITION   := true
 TW_USE_FSCRYPT_POLICY           := 2
 
-# Crypto (qcom FBE) - services for vold_decrypt
-TW_CRYPTO_USE_SYSTEM_VOLD := \
-    qseecomd \
-    hwservicemanager \
-    vndservicemanager \
-    keymaster-4-0 \
-    gatekeeper-1-0
+#GLM gives
+BUILD_BROKEN_PREBUILT_ELF_FILES := true
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 
 # Logcat
 TWRP_INCLUDE_LOGCAT := true

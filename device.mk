@@ -17,7 +17,15 @@
 LOCAL_PATH := device/oplus/colombo
 
 # API
-PRODUCT_SHIPPING_API_LEVEL := 30
+# 必须与「你要解密的那个系统」的 Android 大版本严格一致：
+#   ColorOS 13 = API 33, ColorOS 14 = API 34
+# recovery 的 ro.build.version.sdk / release 会参与 KeyMint 对 metadata key blob 的版本校验，
+# 低于 blob 创建时的系统版本会被直接拒绝（-62 KEY_REQUIRES_UPGRADE），解密必然失败。
+#
+# 注意：TWRP 12.1 源码树 + API 34 是无效组合。
+# 要解 ColorOS 14 的数据，请把 recovery 源码切到 twrp-14.1 分支：
+#   repo init --depth=1 -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-14.1
+PRODUCT_SHIPPING_API_LEVEL := 34
 
 # Dynamic
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
@@ -64,6 +72,7 @@ PRODUCT_PACKAGES += \
 # Recovery ramdisk additions (rc + crypto blobs + firmware)
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/recovery/root/init.recovery.qcom.rc:root/init.recovery.qcom.rc \
+    $(LOCAL_PATH)/recovery/root/init.recovery.colombo.rc:root/init.recovery.colombo.rc \
     $(LOCAL_PATH)/recovery/root/ueventd.qcom.rc:root/ueventd.qcom.rc \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/recovery/root/system,root/system) \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/recovery/root/vendor,root/vendor)

@@ -27,6 +27,12 @@
 
 
 
+# Qualcomm 通用解密组件（qcom_decrypt / qcom_decrypt_fbe）
+# 显式 import，避免依赖构建脚本在编译末尾自动追加
+import /init.recovery.qcom_decrypt.rc
+# 本机 (colombo / OPPO A1 5G 2023) 的加密相关修正
+import /init.recovery.colombo.rc
+
 on post-fs
     wait /config/usb_gadget/g1 5
     mkdir /config/usb_gadget/g1/functions/ffs.mtp 0770

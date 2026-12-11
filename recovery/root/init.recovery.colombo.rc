@@ -1,0 +1,26 @@
+# Colombo / OPPO A1 5G (2023, sm6375) — 加密解密相关修正
+# 配合 BoardConfig.mk 里的 TW_INCLUDE_CRYPTO / TW_INCLUDE_CRYPTO_FBE 使用。
+
+on property:ro.crypto.state=encrypted && property:ro.boot.dynamic_partitions=true
+    # 动态分区(sup er)设备上不存在 /dev/block/bootdevice/by-name/system，
+    # 通用 prepdecrypt.sh 的临时挂载必然失败，于是它不会把已安装系统的
+    # 版本/补丁级别抄过来。KeyMint 校验 metadata key blob 时会用到这些值，
+    # 不一致就返回 KEY_REQUIRES_UPGRADE(-62)。这里用 resetprop 直接补齐。
+    # 值必须和你手机上的 ColorOS 一致（下面的值请按实际修改）：
+    #   adb shell getprop ro.build.version.release
+    #   adb shell getprop ro.build.version.security_patch
+    exec /sbin/resetprop ro.build.version.release 13
+    exec /sbin/resetprop ro.build.version.sdk 33
+    exec /sbin/resetprop ro.build.version.security_patch 2024-01-01
+    exec /sbin/resetprop ro.vendor.build.security_patch 2024-01-01
+
+on property:ro.crypto.state=encrypted
+    start colombo_crypto_ready
+
+service colombo_crypto_ready /system/bin/colombo_crypto_ready.sh
+    class core
+    user root
+    group root
+    disabled
+    oneshot
+    seclabel u:r:recovery:s0

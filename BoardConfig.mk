@@ -54,9 +54,14 @@ TARGET_KERNEL_HEADER_ARCH := arm64
 # Platform
 TARGET_BOARD_PLATFORM := sm6375
 
-# Hack: prevent anti rollback
-PLATFORM_SECURITY_PATCH := 2099-12-31
-VENDOR_SECURITY_PATCH := 2099-12-31
+# 安全补丁级别：不要伪装成 2099-12-31。
+# KeyMint/Keymaster 读取 /metadata/vold/metadata_encryption 里的 metadata key blob 时，
+# 会用 ro.vendor.build.security_patch / ro.build.version.release 校验 blob 的版本；
+# recovery 的级别"高于"系统时它会判定需要 key upgrade（KEY_REQUIRES_UPGRADE / -62），
+# 解密直接失败。这里请填你手机上 ColorOS 的真实值：
+#   adb shell getprop ro.build.version.security_patch
+PLATFORM_SECURITY_PATCH := 2024-01-01
+VENDOR_SECURITY_PATCH := 2024-01-01
 
 # Dynamic Partition
 BOARD_SUPER_PARTITION_SIZE := 9126805504
@@ -168,11 +173,19 @@ TW_INCLUDE_LPTOOLS      := true
 TW_INCLUDE_CRYPTO := true
 TW_INCLUDE_CRYPTO_FBE := true
 BOARD_USES_QCOM_FBE_DECRYPTION  := true
-TW_PREPARE_DATA_MEDIA_EARLY     := true
 BOARD_USES_METADATA_PARTITION   := true
 TW_INCLUDE_FBE_METADATA_DECRYPT := true
-BOARD_USES_METADATA_PARTITION   := true
 TW_USE_FSCRYPT_POLICY           := 2
+
+# 卡在 TWRP 第一屏的头号嫌疑：GUI 启动早期就去准备 /data/media，
+# 解密链路还没就绪时会一直等下去（画面停在 TWRP logo，但 adb 正常）。
+# 先注释掉，等解密跑通再打开。
+#TW_PREPARE_DATA_MEDIA_EARLY     := true
+
+# 不要让 TWRP 再去读 /vendor/etc/fstab.*：原厂 fstab 里 /metadata 的挂载参数(rw)
+# 会覆盖本 tree 的设置，KeyMint 一旦在 recovery 里重写 key blob，
+# 回到 Android 后可能再也解不开。
+TW_SKIP_ADDITIONAL_FSTAB := true
 
 #GLM gives
 BUILD_BROKEN_PREBUILT_ELF_FILES := true
